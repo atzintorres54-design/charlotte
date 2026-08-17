@@ -1,1 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+<title>For Charlotte ❤️</title>
+
+<style>
+
+*{
+    box-sizing:border-box;
+}
+
+body{
+    margin:0;
+    min-height:100vh;
+    overflow:hidden;
+    font-family:Arial,sans-serif;
+    background:
+        radial-gradient(circle at top,#43215e,#160d25 55%,#08040e);
+    color:white;
+}
+
+#stars{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+}
+
+.star{
+    position:absolute;
+    color:white;
+    opacity:.7;
+    animation:twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle{
+    from{opacity:.2}
+    to{opacity:1}
+}
+
+.screen{
+    position:absolute;
+    inset:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    transition:opacity .7s,transform .7s;
+}
+
+.hidden{
+    opacity:0;
+    pointer-events:none;
+    transform:scale(.92);
+}
+
+.card{
+    width:min(520px,95vw);
+    padding:45px 30px;
+    text-align:center;
+
+    background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.2);
+    border-radius:28px;
+
+    backdrop-filter:blur(15px);
+
+    box-shadow:
+        0 25px 80px rgba(0,0,0,.5),
+        inset 0 0 30px rgba(255,255,255,.03);
+}
+
+h1{
+    font-size:42px;
+    margin:0 0 15px;
+}
+
+h2{
+    font-size:30px;
+}
+
+p{
+    font-size:18px;
+    line-height:1.6;
+    color:#eadff3;
+}
+
+.name{
+    color:#ff8fd2;
+    text-shadow:0 0 20px #ff4fb5;
+}
+
+button{
+    margin-top:25px;
+    border:0;
+    padding:14px 25px;
+    border-radius:999px;
+
+    background:linear-gradient(135deg,#ff5caf,#a855f7);
+    color:white;
+
+    font-size:17px;
+    font-weight:bold;
+
+    cursor:pointer;
+
+    box-shadow:0 10px 30px rgba(255,70,170,.3);
+
+    transition:.2s;
+}
+
+button:hover{
+    transform:translateY(-3px) scale(1.04);
+}
+
+.heart{
+    position:fixed;
+    bottom:-50px;
+    font-size:25px;
+    pointer-events:none;
+    animation:rise 5s linear forwards;
+}
+
+@keyframes rise{
+    from{
+        transform:translateY(0) rotate(0);
+        opacity:1;
+    }
+
+    to{
+        transform:translateY(-110vh) rotate(360deg);
+        opacity:0;
+    }
+}
+
+#typing{
+    min-height:80px;
+}
+
+.signature{
+    margin-top:30px;
+    font-size:16px;
+    color:#ffacd9;
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="stars"></div>
+
+<!-- SCREEN 1 -->
+
+<section id="screen1" class="screen">
+
+<div class="card">
+
+<h1>✨ Hey <span class="name">Charlotte</span> ✨</h1>
+
+<p>
+I made something for you...
+</p>
+
+<p>
+I hope you like it 👀
+</p>
+
+<button onclick="nextScreen(1)">
+Open it 💌
+</button>
+
+</div>
+
+</section>
+
+
+<!-- SCREEN 2 -->
+
+<section id="screen2" class="screen hidden">
+
+<div class="card">
+
+<h2>Okayyy you clicked it 😭</h2>
+
+<p id="typing"></p>
+
+<button onclick="nextScreen(2)">
+There's more →
+</button>
+
+</div>
+
+</section>
+
+
+<!-- SCREEN 3 -->
+
+<section id="screen3" class="screen hidden">
+
+<div class="card">
+
+<h1>
+❤️ <span class="name">Charlotte</span> ❤️
+</h1>
+
+<p>
+I just wanted to make you something
+because you're genuinely special to me.
+</p>
+
+<p>
+I really like talking to you,
+and somehow you always manage
+to make my day a little better.
+</p>
+
+<p>
+I don't know exactly where everything
+will go, but I'm really happy
+I met you.
+</p>
+
+<div class="signature">
+— from someone who really likes you ❤️
+</div>
+
+<button onclick="hearts()">
+One more thing ❤️
+</button>
+
+</div>
+
+</section>
+
+
+<script>
+
+function createStars(){
+
+    const container =
+        document.getElementById("stars");
+
+    for(let i=0;i<80;i++){
+
+        const star =
+            document.createElement("div");
+
+        star.className="star";
+
+        star.textContent="✦";
+
+        star.style.left =
+            Math.random()*100+"%";
+
+        star.style.top =
+            Math.random()*100+"%";
+
+        star.style.fontSize =
+            (Math.random()*10+5)+"px";
+
+        star.style.animationDelay =
+            Math.random()*2+"s";
+
+        container.appendChild(star);
+    }
+}
+
+
+function nextScreen(number){
+
+    document
+        .getElementById("screen"+number)
+        .classList.add("hidden");
+
+    const next =
+        document.getElementById("screen"+(number+1));
+
+    next.classList.remove("hidden");
+
+    if(number===1){
+
+        typeMessage(
+            "So... there's something I've been wanting to tell you. And I figured making you a whole website was probably the least normal way I could do it 😭❤️"
+        );
+
+    }
+
+    hearts();
+}
+
+
+function typeMessage(text){
+
+    const element =
+        document.getElementById("typing");
+
+    element.textContent="";
+
+    let i=0;
+
+    const timer=setInterval(()=>{
+
+        element.textContent += text[i];
+
+        i++;
+
+        if(i>=text.length){
+            clearInterval(timer);
+        }
+
+    },35);
+}
+
+
+function hearts(){
+
+    for(let i=0;i<15;i++){
+
+        setTimeout(()=>{
+
+            const heart =
+                document.createElement("div");
+
+            heart.className="heart";
+
+            const emojis=[
+                "❤️",
+                "💗",
+                "💖",
+                "💕",
+                "✨"
+            ];
+
+            heart.textContent =
+                emojis[
+                    Math.floor(
+                        Math.random()*emojis.length
+                    )
+                ];
+
+            heart.style.left =
+                Math.random()*100+"%";
+
+            heart.style.animationDuration =
+                (3+Math.random()*3)+"s";
+
+            document.body.appendChild(heart);
+
+            setTimeout(()=>{
+                heart.remove();
+            },6000);
+
+        },i*100);
+
+    }
+}
+
+
+createStars();
+
+</script>
+
+</body>
+</html>
